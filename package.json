@@ -1,0 +1,19 @@
+{
+  "name": "moneyq-video-templates",
+  "version": "1.0.0",
+  "description": "Remotion video templates for MoneyQ social media",
+
+  "scripts": {
+    "render": "npx remotion render",
+    "render:daily": "node src/render-cli.js daily",
+    "render:hero": "node src/render-cli.js hero"
+  },
+  "dependencies": {
+    "@remotion/bundler": "^4.0.0",
+    "@remotion/cli": "^4.0.0",
+    "@remotion/renderer": "^4.0.0",
+    "react": "^18.3.0",
+    "react-dom": "^18.3.0",
+    "remotion": "^4.0.0"
+  }
+}
