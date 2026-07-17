@@ -1,7 +1,9 @@
 import React from 'react';
 import { AbsoluteFill, useCurrentFrame, useVideoConfig, spring, interpolate } from 'remotion';
+import { AudioSystem } from '../components/AudioSystem.jsx';
+import { Subtitles } from '../components/Subtitles.jsx';
 
-export const DailyTip = ({ hook, tip1, tip2, tip3, durationInFrames = 450 }) => {
+export const DailyTip = ({ hook, tip1, tip2, tip3, voText = '', durationInFrames = 450 }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
 
@@ -30,6 +32,11 @@ export const DailyTip = ({ hook, tip1, tip2, tip3, durationInFrames = 450 }) => 
 
   return (
     <AbsoluteFill style={{ backgroundColor: '#0f172a' }}>
+      {/* Audio: Background music + synced sound effects */}
+      <AudioSystem pillar="tips_hemat" templateName="DailyTip" />
+
+      {/* Subtitles for muted viewers — 3-4 words, large, synced with VO */}
+      <Subtitles voText={voText} videoDurationSec={15} />
       {/* Background gradient accent */}
       <div
         style={{
